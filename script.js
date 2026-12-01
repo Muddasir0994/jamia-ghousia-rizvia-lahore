@@ -3,7 +3,7 @@
   var el = document.getElementById('hijri');
   if (!el) return;
   try {
-    var s = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+    var s = new Intl.DateTimeFormat('ur-PK-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
     el.textContent = s;
   } catch (e) { el.textContent = ''; }
 })();
@@ -74,10 +74,10 @@ var AHADITH = [
   var now = new Date();
   var day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
   var ay = AYAT[day % AYAT.length], hd = AHADITH[day % AHADITH.length];
-  a.querySelector('.ar').textContent = ay.ar;
+  a.querySelector('.ar').textContent = '\uFD3E' + ay.ar + '\uFD3F';
   a.querySelector('.tr').textContent = ay.tr;
   a.querySelector('.ref').textContent = '(' + ay.ref + ')';
-  h.querySelector('.ar').textContent = hd.ar;
+  h.querySelector('.ar').textContent = '((' + hd.ar + '))';
   h.querySelector('.tr').textContent = hd.tr;
   h.querySelector('.ref').textContent = '(' + hd.ref + ')';
 })();
