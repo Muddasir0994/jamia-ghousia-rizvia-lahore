@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: jamia-ghousia-rizvia-lahore
+    env: static
+    buildCommand: ""
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /index
+        destination: /index.html
