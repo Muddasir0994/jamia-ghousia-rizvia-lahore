@@ -1,0 +1,155 @@
+/* ============================================================
+   Jamia Ghousia Rizvia Lahore — Design System + Animation Layer
+   Phase A (2026-12-03). Apple-inspired premium polish adapted to the
+   green + gold Islamic identity, full Urdu RTL.
+   Loaded AFTER style.css and typography.css on every page.
+   Rules: transform/opacity motion only, no external assets,
+   prefers-reduced-motion fully respected, content never depends on JS
+   (reveal states apply only under html.js-anim, set by script.js).
+   ============================================================ */
+
+:root {
+  --ease-out: cubic-bezier(.22,.61,.21,1);
+  --ease-soft: cubic-bezier(.33,.66,.34,1);
+  --sh-sm: 0 2px 8px rgba(16,45,32,.06), 0 10px 28px rgba(16,45,32,.05);
+  --sh-md: 0 6px 18px rgba(16,45,32,.09), 0 22px 48px rgba(16,45,32,.10);
+  --sh-lg: 0 14px 34px rgba(16,45,32,.14), 0 34px 70px rgba(16,45,32,.14);
+  --ring-gold: 0 0 0 4px rgba(201,162,39,.18);
+  --r-lg: 20px;
+  --dur: .38s;
+}
+
+html { scroll-padding-top: 110px; }
+body { overflow-x: clip; }
+
+::selection { background: rgba(201,162,39,.32); color: #06231a; }
+
+/* ---------- Sticky header: glass + depth on scroll ---------- */
+.nav { transition: box-shadow .35s var(--ease-soft), background-color .35s var(--ease-soft); }
+.nav.scrolled {
+  background: rgba(255,253,246,.88);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: 0 10px 34px rgba(16,45,32,.13);
+}
+.logo .mark { transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out); }
+.logo:hover .mark { transform: translateY(-2px) scale(1.05); box-shadow: 0 10px 22px rgba(10,61,42,.28); }
+
+/* ---------- Nav links: growing gold underline ---------- */
+.links a { position: relative; transition: color .3s var(--ease-soft); }
+.links a::after {
+  content: ''; position: absolute; bottom: -3px; inset-inline-start: 0;
+  width: 100%; height: 2.5px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-l));
+  transform: scaleX(0); transform-origin: right;
+  transition: transform .38s var(--ease-out);
+}
+.links a:hover { color: var(--green); }
+.links a:hover::after { transform: scaleX(1); }
+.links a.on { border-bottom: none; }
+.links a.on::after { transform: scaleX(1); }
+.links a:focus-visible, .btn:focus-visible, a:focus-visible {
+  outline: 2.5px solid var(--gold); outline-offset: 3px; border-radius: 6px;
+}
+
+/* ---------- Buttons: sheen sweep, lift, press ---------- */
+.btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out), background-color .3s var(--ease-soft);
+}
+.btn::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.45) 50%, transparent 68%);
+  transform: translateX(130%); transition: transform .65s var(--ease-out);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(160,120,20,.42); }
+.btn:hover::after { transform: translateX(-130%); }
+.btn.green:hover { box-shadow: 0 12px 26px rgba(10,61,42,.38); }
+.btn.ghost:hover { box-shadow: 0 10px 24px rgba(0,0,0,.22); background: rgba(232,197,105,.10); }
+.btn:active { transform: translateY(0) scale(.985); }
+
+/* ---------- Cards: lift + deepening shadow ---------- */
+.card, .tcard, .dcard, .dept, .formbox {
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), border-color var(--dur) var(--ease-soft);
+}
+.card:hover, .tcard:hover { transform: translateY(-6px); box-shadow: var(--sh-lg); }
+.dcard:hover { transform: translateY(-5px); box-shadow: var(--sh-lg); border-color: var(--gold-l); }
+.dept:hover { transform: translateY(-4px); box-shadow: var(--sh-md); }
+.formbox:hover { box-shadow: var(--sh-md); }
+.card .ic, .tcard .avatar { transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out), background-color .35s var(--ease-soft); }
+.card:hover .ic { transform: translateY(-3px) scale(1.07); background: #dcefe2; }
+.tcard:hover .avatar { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 26px rgba(10,61,42,.30); }
+.card a.more { display: inline-block; transition: transform .3s var(--ease-out), color .3s var(--ease-soft); }
+.card a.more:hover { transform: translateX(-4px); color: #6d520e; }
+.chip { transition: background-color .3s var(--ease-soft), transform .3s var(--ease-out); }
+.dept:hover .chip { background: #fbeec3; }
+
+/* ---------- Split feature blocks ---------- */
+.split .ph { transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out); }
+.split:hover .ph { transform: translateY(-4px); box-shadow: var(--sh-md); }
+
+/* ---------- Forms: soft gold focus ---------- */
+input, select, textarea { transition: border-color .3s var(--ease-soft), box-shadow .3s var(--ease-soft), background-color .3s var(--ease-soft); }
+input:hover, select:hover, textarea:hover { border-color: #bfc9b8; }
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--gold); background: #fff;
+  box-shadow: var(--ring-gold);
+}
+label { transition: color .3s var(--ease-soft); }
+form .row > div:focus-within label, .formbox div:focus-within > label { color: #8a6d14; }
+
+/* ---------- Footer links ---------- */
+footer a { transition: color .3s var(--ease-soft), transform .3s var(--ease-out); }
+footer a:hover { color: var(--gold-l); transform: translateX(-3px); }
+
+/* ---------- Scroll reveal (JS-gated, progressive enhancement) ---------- */
+html.js-anim .rv { opacity: 0; transform: translateY(20px); }
+html.js-anim .rv.in {
+  opacity: 1; transform: translateY(0);
+  transition: opacity .7s var(--ease-soft), transform .7s var(--ease-out);
+}
+html.js-anim .cards > .rv:nth-child(2), html.js-anim .daily > .rv:nth-child(2),
+html.js-anim .stats .rv:nth-child(2) { transition-delay: .07s; }
+html.js-anim .cards > .rv:nth-child(3), html.js-anim .stats .rv:nth-child(3) { transition-delay: .14s; }
+html.js-anim .cards > .rv:nth-child(4), html.js-anim .stats .rv:nth-child(4) { transition-delay: .21s; }
+html.js-anim .cards > .rv:nth-child(5) { transition-delay: .28s; }
+html.js-anim .cards > .rv:nth-child(6) { transition-delay: .35s; }
+html.js-anim .sec-head.rv .orn { display: inline-block; transition: transform .8s var(--ease-out) .1s; transform: scaleX(.4); opacity: .4; }
+html.js-anim .sec-head.rv.in .orn { transform: scaleX(1); opacity: 1; }
+
+/* ---------- Entrance choreography (load) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-anim .hero-in > * { animation: riseIn .85s var(--ease-out) both; }
+  html.js-anim .hero-in > *:nth-child(2) { animation-delay: .10s; }
+  html.js-anim .hero-in > *:nth-child(3) { animation-delay: .20s; }
+  html.js-anim .hero-in > *:nth-child(4) { animation-delay: .30s; }
+  html.js-anim .hero-in > *:nth-child(5) { animation-delay: .42s; }
+  html.js-anim .pagehero h2, html.js-anim .pagehero p, html.js-anim .pagehero .ar {
+    animation: riseIn .8s var(--ease-out) both;
+  }
+  html.js-anim .pagehero p { animation-delay: .12s; }
+  html.js-anim .pagehero .ar { animation-delay: .06s; }
+  html { scroll-behavior: smooth; }
+}
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Reduced motion: everything calm and visible ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001s !important; animation-iteration-count: 1 !important;
+    transition-duration: .001s !important; scroll-behavior: auto !important;
+  }
+  html.js-anim .rv { opacity: 1 !important; transform: none !important; }
+  .card:hover, .tcard:hover, .dcard:hover, .dept:hover, .btn:hover,
+  .split:hover .ph, .logo:hover .mark, .card:hover .ic, .tcard:hover .avatar {
+    transform: none !important;
+  }
+}
+
+/* ---------- Small screens: no hover overflow ---------- */
+@media (max-width: 900px) {
+  .card:hover, .tcard:hover, .dcard:hover { transform: translateY(-3px); }
+}
