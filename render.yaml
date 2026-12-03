@@ -5,6 +5,9 @@ services:
     buildCommand: ""
     staticPublishPath: .
     routes:
+      - type: redirect
+        source: /admin
+        destination: https://jamia-ghousia-rizvia-portal.onrender.com/admin
       - type: rewrite
         source: /index
         destination: /index.html
