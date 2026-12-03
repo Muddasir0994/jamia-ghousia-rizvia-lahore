@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: jamia-ghousia-rizvia-portal
+    runtime: docker
+    plan: free
+    rootDir: server
+    healthCheckPath: /healthz
+    envVars:
+      - key: JAMIA_SECRET
+        generateValue: true
+      - key: JAMIA_ADMIN_USER
+        value: admin
+      - key: JAMIA_ADMIN_PASSWORD
+        sync: false
+      - key: JAMIA_PUBLIC_ORIGIN
+        value: https://jamia-ghousia-rizvia-portal.onrender.com
+      - key: JAMIA_SITE_ORIGIN
+        value: https://jamia-ghousia-rizvia-lahore.onrender.com
+      - key: SUPABASE_URL
+        value: https://lebrmiqbncjzasesrzgw.supabase.co
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
