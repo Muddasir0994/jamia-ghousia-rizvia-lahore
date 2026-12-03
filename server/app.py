@@ -192,6 +192,26 @@ class Store:
             self.remove(f"track:{v['tracking_hash']}")
         self.remove(f"sub:{i}")
 
+    def submission_stats(self):
+        """Per-queue totals + new (received) counts and the latest submissions.
+
+        One prefix listing of sub: keys (the same query list_submissions
+        already makes), aggregated in memory: no content filters, so no
+        full-table scan of the shared store.
+        """
+        stats = {k: {"total": 0, "new": 0} for k in KINDS}
+        latest = []
+        for i, v in self.list_suffix("sub:"):
+            k = v.get("kind")
+            if k in stats:
+                stats[k]["total"] += 1
+                if v.get("status") == "received":
+                    stats[k]["new"] += 1
+            vv = dict(v); vv["id"] = i
+            latest.append(vv)
+        latest.sort(key=lambda x: x["id"], reverse=True)
+        return stats, latest[:5]
+
     # -- announcements
     def insert_announcement(self, title, body):
         i = new_id()
@@ -218,6 +238,10 @@ class Store:
         v.update(kw); v["updated_at"] = ts()
         self.put(f"ann:{i}", v)
         return True
+
+    def announcement_stats(self):
+        rows = self.list_announcements(200)
+        return {"total": len(rows), "published": sum(1 for v in rows if v.get("published"))}
 
     def published_notices(self, limit=15):
         rows = [v for v in self.list_announcements(200) if v.get("published")]
@@ -457,9 +481,44 @@ def login(req, db, f):
 
 def admin_nav(req):
     links="".join(f'<a href="/admin/{k}">{v}</a>' for k,v in KINDS.items())
-    return f'<nav class="portal-menu"><a href="/admin">اعلانات</a><a href="/admin/content">سائٹ کا مواد</a>{links}{form(req,"/admin/logout","","لاگ آؤٹ")}</nav>'
+    return f'<nav class="portal-menu"><a href="/admin">ڈیش بورڈ</a><a href="/admin/announcements">اعلانات</a><a href="/admin/content">سائٹ کا مواد</a>{links}{form(req,"/admin/logout","","لاگ آؤٹ")}</nav>'
 
-def admin_home(req, db, edit=None):
+def fmt_date(epoch):
+    return time.strftime("%Y-%m-%d", time.gmtime(epoch or 0))
+
+def admin_dashboard(req, db):
+    stats, latest = db.submission_stats()
+    ann = db.announcement_stats()
+    cards = []
+    for k, label in KINDS.items():
+        s = stats[k]
+        cards.append(f'<a class="dash-card" href="/admin/{k}"><span class="dash-label">{esc(label)}</span>'
+                     f'<b class="dash-num">{s["total"]}</b>'
+                     f'<span class="dash-sub">نئی درخواستیں: {s["new"]}</span></a>')
+    cards.append(f'<a class="dash-card" href="/admin/announcements"><span class="dash-label">اعلانات</span>'
+                 f'<b class="dash-num">{ann["published"]}</b>'
+                 f'<span class="dash-sub">شائع شدہ · کل اعلانات: {ann["total"]}</span></a>')
+    items = []
+    for x in latest:
+        p = x.get("payload", {})
+        who = p.get("name") or p.get("title") or "بے نام"
+        title = p.get("title", "")
+        extra = f' · {esc(title)}' if title and title != who else ""
+        items.append(f'<li><a href="/admin/{x["kind"]}#request-{x["id"]}">'
+                     f'<b>{esc(KINDS.get(x["kind"], x["kind"]))}</b> · {esc(who)}{extra}</a>'
+                     f'<span class="dash-meta">{fmt_date(x.get("created_at", 0))} · {esc(STATUSES.get(x["status"], x["status"]))}</span></li>')
+    latest_html = ('<ul class="dash-latest">' + "".join(items) + "</ul>") if items else "<p>ابھی کوئی درخواست موصول نہیں ہوئی۔</p>"
+    shortcuts = ('<div class="dash-shortcuts">'
+                 '<a class="dash-link" href="/admin/announcements">اعلانات</a>'
+                 '<a class="dash-link" href="/admin/content">سائٹ کا مواد</a>'
+                 + "".join(f'<a class="dash-link" href="/admin/{k}">{esc(v)}</a>' for k, v in KINDS.items())
+                 + '<a class="dash-link" href="/">عوامی سائٹ</a></div>')
+    content = ('<section class="dash-grid">' + "".join(cards) + "</section>"
+               f'<section class="portal-card"><h2>تازہ ترین درخواستیں</h2>{latest_html}</section>'
+               f'<section class="portal-card"><h2>فوری روابط</h2>{shortcuts}</section>')
+    return shell("انتظامی پینل", content, admin_nav(req))
+
+def admin_announcements(req, db, edit=None):
     rows=db.list_announcements(200)
     row=None
     if edit is not None:
@@ -475,7 +534,7 @@ def admin_home(req, db, edit=None):
         publish=form(req,f"/admin/notice/{i}/visibility",'<input type="hidden" name="published" value="'+("0" if item["published"] else "1")+'">',"سرورق سے ہٹائیں" if item["published"] else "شائع کریں")
         delete=form(req,f"/admin/notice/{i}/delete","","اعلان حذف کریں")
         cards.append(f'<article class="portal-card"><h3>{esc(item["title"])}</h3><p>{"شائع شدہ" if item["published"] else "مسودہ"}</p><p class="preserve">{esc(item["body"])}</p><div class="portal-actions"><a href="/admin/notice/{i}">ترمیم کریں</a>{publish}{delete}</div></article>')
-    return shell("انتظامی پینل",modal+'<h2>اعلانات کی فہرست</h2>'+("".join(cards) or "<p>ابھی کوئی اعلان نہیں۔</p>"),admin_nav(req))
+    return shell("اعلانات",modal+'<h2>اعلانات کی فہرست</h2>'+("".join(cards) or "<p>ابھی کوئی اعلان نہیں۔</p>"),admin_nav(req))
 
 def admin_queue(req,db,kind):
     q=parse_qs(req.env.get("QUERY_STRING",""),max_num_fields=10)
@@ -536,14 +595,15 @@ def route(req, db):
             return 200,shell("انتظامی لاگ اِن",f'<section class="portal-card">{form(req,"/admin/login",fields,"لاگ اِن")}</section>'),[]
         if p=="/admin" or p.startswith("/admin/"):
             if not authenticated(req,db): return redirect("/admin/login")
-            if p=="/admin": return 200,admin_home(req,db),[]
+            if p=="/admin": return 200,admin_dashboard(req,db),[]
+            if p=="/admin/announcements": return 200,admin_announcements(req,db),[]
             if p=="/admin/content":
                 values=db.all_content()
                 fields="".join(form_field(k,v,"textarea",1500,False,values.get(k,"")) for k,v in CONTENT.items())
                 return 200,shell("سائٹ کا مواد",form(req,"/admin/content",fields,"مواد محفوظ کریں"),admin_nav(req)),[]
             if p.removeprefix("/admin/") in KINDS: return 200,admin_queue(req,db,p.removeprefix("/admin/")),[]
             if m:=re.fullmatch(r"/admin/notice/([1-9]\d{0,18})",p):
-                return 200,admin_home(req,db,int(m[1])),[]
+                return 200,admin_announcements(req,db,int(m[1])),[]
     if method=="POST":
         if p.startswith("/admin/") and p!="/admin/login" and not authenticated(req,db):
             raise UserError("پہلے لاگ اِن کریں۔",403)
@@ -565,7 +625,7 @@ def route(req, db):
             if m[2]=="/delete":
                 if not i or not db.get_announcement(i): raise UserError("اعلان نہیں ملا۔",404)
                 db.remove(f"ann:{i}")
-                return redirect("/admin")
+                return redirect("/admin/announcements")
             if m[2]=="/visibility":
                 if f.get("published") not in ("0","1") or not i: raise UserError("تبدیلی قبول نہیں ہوئی۔")
                 ok=db.update_announcement(i,published=int(f["published"]))
@@ -574,10 +634,10 @@ def route(req, db):
                 body=text_field(f,"body",3000)
                 if not i:
                     db.insert_announcement(title,body)
-                    return redirect("/admin")
+                    return redirect("/admin/announcements")
                 ok=db.update_announcement(i,title=title,body=body)
             if not ok: raise UserError("اعلان نہیں ملا۔",404)
-            return redirect("/admin")
+            return redirect("/admin/announcements")
         if m:=re.fullmatch(r"/admin/request/([1-9]\d{0,18})(/delete)?",p):
             i=int(m[1])
             row=db.get_submission(i)
