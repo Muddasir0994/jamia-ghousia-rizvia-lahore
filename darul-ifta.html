@@ -42,9 +42,12 @@
 
 <section><div class="wrap">
   <div class="sec-head rv"><h3>شرعی مسئلہ دریافت کریں</h3><p>اپنا سوال لکھ کر بھیجیں۔ ہر سوال کا جواب تحقیق کے بعد مفتی صاحب کی تصدیق سے جاری ہوتا ہے؛ سوال بھیجنے والے کی معلومات خفیہ رکھی جاتی ہیں۔</p></div>
+  <div class="officenote" data-office-note="ifta" hidden></div>
   <div class="formbox rv">
     <form id="iftaForm">
-      <div class="okmsg">جزاک اللہ! آپ کا سوال موصول ہو گیا ہے۔ جواب تیار ہونے پر مطلع کیا جائے گا، ان شاء اللہ۔</div>
+      <div class="okmsg">جزاک اللہ! آپ کا سوال موصول ہو گیا ہے۔<br>اپنا پیروی کوڈ محفوظ رکھیں: <bdi class="trackcode"></bdi><br><a class="tracklink" href="#" target="_blank" rel="noopener">درخواست کی حالت اور جواب یہاں دیکھیں</a></div>
+      <div class="errmsg"></div>
+      <div class="sr-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="row">
         <div><label>آپ کا نام (اختیاری)</label><input type="text" name="name"></div>
         <div><label>موبائل نمبر (اختیاری)</label><input type="tel" name="phone"></div>
@@ -53,8 +56,9 @@
         <div><label>مسئلے کا موضوع</label><select name="cat"><option>عقائد و ایمانیات</option><option>عبادات</option><option>نماز</option><option>روزہ</option><option>زکوٰۃ</option><option>حج و عمرہ</option><option>نکاح و طلاق</option><option>معاملات و تجارت</option><option>وراثت</option><option>معاشرت و اخلاق</option><option>خواتین کے مسائل</option></select></div>
         <div><label>مسئلے کا عنوان</label><input type="text" name="title" required></div>
       </div>
-      <label>مکمل سوال</label><textarea name="question" required></textarea>
+      <label>مکمل سوال</label><textarea name="message" required></textarea>
       <button class="btn" type="submit">سوال ارسال کریں</button>
+      <p style="margin-top:12px">پہلے بھیجے گئے سوال کی حالت دیکھنی ہو تو <a class="tracklink" href="#" target="_blank" rel="noopener">پیروی کوڈ سے یہاں دیکھیں</a>۔</p>
     </form>
   </div>
 </div></section>

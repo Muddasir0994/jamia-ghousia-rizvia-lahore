@@ -61,15 +61,19 @@
 
 <section><div class="wrap">
   <div class="sec-head rv"><div class="orn">✦ ✦ ✦</div><h3>پیغام بھیجیں</h3></div>
+  <div class="officenote" data-office-note="contact" hidden></div>
   <div class="formbox rv">
     <form id="contactForm">
-      <div class="okmsg">جزاک اللہ! آپ کا پیغام موصول ہو گیا ہے۔</div>
+      <div class="okmsg">جزاک اللہ! آپ کا پیغام موصول ہو گیا ہے۔<br>اپنا پیروی کوڈ محفوظ رکھیں: <bdi class="trackcode"></bdi><br><a class="tracklink" href="#" target="_blank" rel="noopener">پیغام کی حالت یہاں دیکھیں</a></div>
+      <div class="errmsg"></div>
+      <div class="sr-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="row">
-        <div><label>نام</label><input type="text" required></div>
-        <div><label>موبائل / ای میل</label><input type="text" required></div>
+        <div><label>نام</label><input type="text" name="name" required></div>
+        <div><label>موبائل / ای میل</label><input type="text" name="contact" required></div>
       </div>
-      <label>پیغام</label><textarea required></textarea>
+      <label>پیغام</label><textarea name="message" required></textarea>
       <button class="btn" type="submit">پیغام بھیجیں</button>
+      <p style="margin-top:12px">پیغام کی حالت دیکھنی ہو تو <a class="tracklink" href="#" target="_blank" rel="noopener">پیروی کوڈ سے یہاں دیکھیں</a>۔</p>
     </form>
   </div>
 </div></section>

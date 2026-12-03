@@ -50,23 +50,27 @@
 
 <section><div class="wrap">
   <div class="sec-head rv"><div class="orn">✦ ✦ ✦</div><h3>ابتدائی داخلہ درخواست</h3><p>یہ فارم صرف ابتدائی معلومات کے لیے ہے؛ داخلے کی حتمی منظوری جامعہ انتظامیہ دیتی ہے۔</p></div>
+  <div class="officenote" data-office-note="admissions" hidden></div>
   <div class="formbox rv">
     <form id="admForm">
-      <div class="okmsg">جزاک اللہ! آپ کی درخواست موصول ہو گئی ہے۔ جامعہ انتظامیہ جلد رابطہ کرے گی، ان شاء اللہ۔</div>
+      <div class="okmsg">جزاک اللہ! آپ کی درخواست موصول ہو گئی ہے۔ جامعہ انتظامیہ جلد رابطہ کرے گی، ان شاء اللہ۔<br>اپنا پیروی کوڈ محفوظ رکھیں: <bdi class="trackcode"></bdi><br><a class="tracklink" href="#" target="_blank" rel="noopener">درخواست کی حالت یہاں دیکھیں</a></div>
+      <div class="errmsg"></div>
+      <div class="sr-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="row">
-        <div><label>طالب علم کا نام</label><input type="text" required></div>
-        <div><label>والد کا نام</label><input type="text" required></div>
+        <div><label>طالب علم کا نام</label><input type="text" name="name" required></div>
+        <div><label>والد کا نام</label><input type="text" name="father" required></div>
       </div>
       <div class="row">
-        <div><label>عمر</label><input type="number" min="4" max="60"></div>
-        <div><label>موبائل نمبر</label><input type="tel" required></div>
+        <div><label>عمر</label><input type="number" name="age" min="4" max="60"></div>
+        <div><label>موبائل نمبر</label><input type="tel" name="contact" required></div>
       </div>
       <div class="row">
-        <div><label>مطلوبہ شعبہ</label><select><option>درسِ نظامی</option><option>حفظِ قرآن</option><option>ناظرہ قرآن</option><option>تجوید و قراءت</option><option>عربی زبان و ادب</option><option>تخصص فی الفقہ</option></select></div>
-        <div><label>سابقہ تعلیم</label><input type="text"></div>
+        <div><label>مطلوبہ شعبہ</label><select name="program"><option>درسِ نظامی</option><option>حفظِ قرآن</option><option>ناظرہ قرآن</option><option>تجوید و قراءت</option><option>عربی زبان و ادب</option><option>تخصص فی الفقہ</option></select></div>
+        <div><label>سابقہ تعلیم</label><input type="text" name="previous"></div>
       </div>
-      <label>پیغام (اختیاری)</label><textarea style="min-height:90px"></textarea>
+      <label>پیغام (اختیاری)</label><textarea name="message" style="min-height:90px"></textarea>
       <button class="btn" type="submit">درخواست بھیجیں</button>
+      <p style="margin-top:12px">درخواست کی حالت دیکھنی ہو تو <a class="tracklink" href="#" target="_blank" rel="noopener">پیروی کوڈ سے یہاں دیکھیں</a>۔</p>
     </form>
   </div>
 </div></section>

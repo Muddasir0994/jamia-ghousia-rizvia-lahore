@@ -82,20 +82,69 @@ var AHADITH = [
   h.querySelector('.ref').textContent = '(' + hd.ref + ')';
 })();
 
-// Front-end forms: acknowledge only (delivery wiring comes later)
-function wireForm(id) {
+// Live forms: submissions are stored by the Jamia portal backend, which
+// returns a private tracking code the visitor can use to see the reply.
+var JAMIA_API = 'https://jamia-ghousia-rizvia-portal.onrender.com';
+function wireForm(id, kind) {
   var f = document.getElementById(id);
   if (!f) return;
+  f.querySelectorAll('.tracklink').forEach(function (a) { a.href = JAMIA_API + '/track'; });
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var ok = f.querySelector('.okmsg');
-    if (ok) { ok.style.display = 'block'; ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-    f.querySelectorAll('input,textarea,select').forEach(function (x) { x.value = ''; });
+    var ok = f.querySelector('.okmsg'), err = f.querySelector('.errmsg');
+    var btn = f.querySelector('button[type="submit"]');
+    if (err) { err.style.display = 'none'; err.textContent = ''; }
+    if (btn) { btn.disabled = true; }
+    fetch(JAMIA_API + '/api/submit/' + kind, { method: 'POST', body: new URLSearchParams(new FormData(f)) })
+      .then(function (r) { return r.json().then(function (j) { return { j: j }; }, function () { return { j: null }; }); })
+      .then(function (res) {
+        if (btn) { btn.disabled = false; }
+        if (res.j && res.j.ok) {
+          var code = f.querySelector('.trackcode');
+          if (code) { code.textContent = res.j.code; }
+          if (ok) { ok.style.display = 'block'; ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          f.querySelectorAll('input,textarea,select').forEach(function (x) { if (x.name !== 'website') { x.value = ''; } });
+        } else if (err) {
+          err.textContent = (res.j && res.j.error) || 'درخواست جمع نہیں ہو سکی۔ کچھ دیر بعد دوبارہ کوشش کریں۔';
+          err.style.display = 'block';
+        }
+      })
+      .catch(function () {
+        if (btn) { btn.disabled = false; }
+        if (err) { err.textContent = 'رابطے میں خرابی ہے۔ کچھ دیر بعد دوبارہ کوشش کریں۔'; err.style.display = 'block'; }
+      });
   });
 }
-wireForm('iftaForm');
-wireForm('admForm');
-wireForm('contactForm');
+wireForm('iftaForm', 'ifta');
+wireForm('admForm', 'admissions');
+wireForm('contactForm', 'contact');
+
+// Published announcements + office notes from the portal backend
+(function () {
+  var box = document.querySelector('[data-notices]');
+  var notes = document.querySelectorAll('[data-office-note]');
+  if (!box && !notes.length) return;
+  fetch(JAMIA_API + '/api/notices')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (box && d.announcements && d.announcements.length) {
+        var list = box.querySelector('.notice-list');
+        d.announcements.forEach(function (a) {
+          var art = document.createElement('article');
+          art.className = 'notice-card';
+          var h = document.createElement('h4'); h.textContent = a.title;
+          var p = document.createElement('p'); p.textContent = a.body;
+          art.appendChild(h); art.appendChild(p); list.appendChild(art);
+        });
+        box.hidden = false;
+      }
+      notes.forEach(function (n) {
+        var body = d.content && d.content[n.getAttribute('data-office-note')];
+        if (body) { n.textContent = body; n.hidden = false; }
+      });
+    })
+    .catch(function () {});
+})();
 
 // Phase A design layer: reveal-on-scroll + sticky header state
 (function () {
