@@ -23,3 +23,27 @@ button.btn{cursor:pointer}
 #preview-notices[hidden],#cancel[hidden]{display:none!important}
 @media(max-width:560px){.hero h2{font-size:clamp(2rem,9vw,3rem)}.hero-in{padding:2rem 0 3.25rem}.hero .cta .btn{margin:0;max-width:100%}}
 .portal{max-width:70rem;margin:0 auto;padding:1rem clamp(.8rem,3vw,2rem) 3rem}.portal-head{background:#073d2e;color:#fff;padding:1rem clamp(1rem,5vw,4rem)}.portal-head a{color:#fff2d0}.portal-card,.request-card{background:#fff;border:1px solid #d9dccc;border-top:3px solid var(--gold);border-radius:.8rem;padding:clamp(.75rem,3vw,1.5rem);margin:.8rem 0;overflow-wrap:anywhere}.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}.portal-menu,.portal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}.portal-menu a,.footer-tools a{text-decoration:underline;text-underline-offset:.2em}.portal-actions form,.portal-menu form{margin:0}.form-field{margin-block:.6rem}.form-field label{display:block}.form-field :is(input,textarea,select){width:100%;min-height:44px;padding:.45rem .65rem;border:1px solid #718478;border-radius:.5rem;font:inherit;background:white}.form-field textarea{min-height:7rem;resize:vertical}.status-box{border-inline-start:4px solid #c5a059;padding:.65rem 1rem;background:#f8f4e8}.portal-card bdi,.code{font-family:Inter,monospace;overflow-wrap:anywhere;user-select:all}.preserve{white-space:pre-wrap;overflow-wrap:anywhere}.sr-trap{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}.footer-tools{padding-block:.7rem}.wrap.footer-tools{display:block}
+/* Admin identity polish + dashboard (Phase C) */
+.portal-head{border-bottom:3px solid var(--gold);background-color:#073d2e;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23e8c569' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M48 10 L86 48 L48 86 L10 48 Z'/%3E%3Crect x='25' y='25' width='46' height='46'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3C/g%3E%3C/svg%3E")}
+.portal-head h1{color:#ffe9b0}
+.portal-menu{margin:.4rem 0 1rem}
+.portal-menu a{background:#eef3ee;border:1px solid #cfd8cc;border-radius:999px;padding:.28rem .95rem .45rem;text-decoration:none;color:#073d2e;transition:background-color .2s ease,color .2s ease,transform .2s ease}
+.portal-menu a:hover{background:#073d2e;color:#ffe9b0;transform:translateY(-1px)}
+.portal-menu form button{background:#fff;border:1px solid #cfd8cc;border-radius:999px;padding:.28rem .95rem .45rem;font:inherit;color:#7a2d12;cursor:pointer}
+.portal-menu form button:hover{background:#fdf0ec}
+.portal-card h2,.request-card h2{color:#073d2e}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr));gap:1rem;margin:.6rem 0 1.1rem}
+.dash-card{display:flex;flex-direction:column;gap:.15rem;background:#fff;border:1px solid #d9dccc;border-top:4px solid var(--gold);border-radius:.9rem;padding:1rem 1.15rem 1.1rem;text-decoration:none;color:var(--ink);box-shadow:0 8px 22px #073d2e12;transition:transform .2s ease,box-shadow .2s ease}
+.dash-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px #073d2e1f}
+.dash-label{font-size:1.02rem;color:#41584c}
+.dash-num{font-family:Inter,sans-serif;font-size:2.3rem;line-height:1.25;color:#073d2e}
+.dash-sub{font-size:.95rem;color:#718478}
+.dash-latest{list-style:none;margin:.4rem 0;padding:0}
+.dash-latest li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;padding:.55rem .2rem;border-bottom:1px solid #e7e9dc}
+.dash-latest li:last-child{border-bottom:none}
+.dash-latest a{color:#073d2e;text-decoration:none}
+.dash-latest a:hover{text-decoration:underline;text-underline-offset:.2em}
+.dash-meta{font-family:Inter,sans-serif;font-size:.86rem;color:#718478;direction:ltr}
+.dash-shortcuts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+.dash-link{background:var(--pale);border:1px solid #d9cdb6;border-radius:999px;padding:.35rem 1.05rem .55rem;text-decoration:none;color:#073d2e;transition:background-color .2s ease,transform .2s ease}
+.dash-link:hover{background:#073d2e;color:#ffe9b0;transform:translateY(-1px)}
